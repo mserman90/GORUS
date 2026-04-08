@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-main: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-panel: #f8fafc;
+    --border-main: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent-main: #0284c7;
+    --accent-threat: #dc2626;
+    --accent-threat-rgb: 220, 38, 38;
+    --accent-warning: #d97706;
+    --accent-warning-rgb: 217, 119, 6;
+    --accent-info: #ca8a04;
+    --accent-info-rgb: 202, 138, 4;
+    --accent-success: #059669;
+    --accent-success-rgb: 5, 150, 105;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(203, 213, 225, 0.6);
+  }
+
+  .dark {
+    --bg-main: #040408;
+    --bg-card: #0c0c14;
+    --bg-panel: #09090f;
+    --border-main: #151520;
+    --text-main: #bdbdd0;
+    --text-muted: #555568;
+    --accent-main: #00e5ff;
+    --accent-threat: #ff2d2d;
+    --accent-threat-rgb: 255, 45, 45;
+    --accent-warning: #ff6600;
+    --accent-warning-rgb: 255, 102, 0;
+    --accent-info: #ffd000;
+    --accent-info-rgb: 255, 208, 0;
+    --accent-success: #00e87c;
+    --accent-success-rgb: 0, 232, 124;
+    --glass-bg: rgba(12, 12, 20, 0.7);
+    --glass-border: rgba(21, 21, 32, 0.5);
+  }
+
+  body {
+    @apply bg-[var(--bg-main)] text-[var(--text-main)] overflow-hidden transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-lg;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-md bg-black/40 border border-white/10 shadow-xl;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #040408;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #151520;
+    border-radius: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #202032;
+  }
+
+  @keyframes pulse-red {
+    0% { filter: drop-shadow(0 0 0px #ff2d2d); }
+    50% { filter: drop-shadow(0 0 15px #ff2d2d); }
+    100% { filter: drop-shadow(0 0 0px #ff2d2d); }
+  }
+
+  .animate-pulse-red {
+    animation: pulse-red 1s infinite;
+  }
+
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  .animate-scan {
+    animation: scan 4s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+}
+

@@ -1,0 +1,8 @@
+{
+  "name": "TurkSky Intel Dashboard",
+  "description": "Advanced tactical air intelligence dashboard with real-time tracking, AI-powered threat assessment, and satellite imagery generation.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ]
+}
