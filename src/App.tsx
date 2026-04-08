@@ -1262,6 +1262,231 @@ export default function App() {
                   <div className="text-[var(--text-main)] font-bold">{selectedAircraft.lat.toFixed(2)}, {selectedAircraft.lon.toFixed(2)}</div>
                 </div>
               </div>
+
+              {/* Flight Plan Info */}
+              <div className="bg-[var(--bg-card)] border border-[var(--border-main)] p-3 mb-3 glass">
+                <div className="flex items-center gap-2 mb-2">
+                  <MapIcon size={12} className="text-[var(--accent-main)]" />
+                  <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-muted)]">FLIGHT PLAN</span>
+                </div>
+                {isFetchingFlightDetails ? (
+                  <div className="flex items-center gap-2 text-[9px] font-mono text-[var(--accent-main)] animate-pulse">
+                    <RefreshCw size={10} className="animate-spin" />
+                    FETCHING INTEL...
+                  </div>
+                ) : flightDetails ? (
+                  <div className="text-[9px] font-mono text-[var(--text-main)] leading-relaxed">
+                    <ReactMarkdown>{flightDetails.text}</ReactMarkdown>
+                    {flightDetails.grounding && flightDetails.grounding.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {flightDetails.grounding.map((chunk: any, i: number) => (
+                          chunk.web && (
+                            <a 
+                              key={i} 
+                              href={chunk.web.uri} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-[8px] text-[var(--text-muted)] hover:text-[var(--accent-main)] flex items-center gap-0.5"
+                            >
+                              <ExternalLink size={8} /> Source
+                            </a>
+                          )
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-[9px] font-mono text-[var(--text-muted)]">NO FLIGHT PLAN DATA ACQUIRED</div>
+                )}
+              </div>
+
+              {/* OSINT Intelligence */}
+              <div className="bg-[var(--bg-card)] border border-[var(--border-main)] p-3 mb-3 glass">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <Search size={12} className="text-[var(--accent-main)]" />
+                    <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-muted)]">OSINT INTELLIGENCE</span>
+                  </div>
+                  {!osintIntel && !isFetchingOsint && (
+                    <button 
+                      onClick={handleOsintIntelligence}
+                      className="text-[8px] font-mono text-[var(--accent-main)] hover:underline"
+                    >
+                      RUN OSINT SCAN
+                    </button>
+                  )}
+                </div>
+                {isFetchingOsint ? (
+                  <div className="flex items-center gap-2 text-[9px] font-mono text-[var(--accent-main)] animate-pulse">
+                    <RefreshCw size={10} className="animate-spin" />
+                    RESEARCHING OSINT DATA...
+                  </div>
+                ) : osintIntel ? (
+                  <div className="text-[9px] font-mono text-[var(--text-main)] leading-relaxed">
+                    <ReactMarkdown>{osintIntel.text}</ReactMarkdown>
+                    {osintIntel.grounding && osintIntel.grounding.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {osintIntel.grounding.map((chunk: any, i: number) => (
+                          chunk.web && (
+                            <a 
+                              key={i} 
+                              href={chunk.web.uri} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-[8px] text-[var(--text-muted)] hover:text-[var(--accent-main)] flex items-center gap-0.5"
+                            >
+                              <ExternalLink size={8} /> OSINT Source
+                            </a>
+                          )
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-[9px] font-mono text-[var(--text-muted)]">AWAITING OSINT RESEARCH COMMAND</div>
+                )}
+              </div>
+
+              {/* Historical Anomalies */}
+              <div className="bg-[var(--bg-card)] border border-[var(--border-main)] p-3 mb-3 glass overflow-hidden relative">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <Activity size={14} className="text-[var(--accent-threat)]" />
+                    <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-muted)]">TACTICAL HISTORY AUDIT</span>
+                  </div>
+                  {!historyIntel && !isFetchingHistory && (
+                    <button 
+                      onClick={handleHistoryAnomalies}
+                      className="px-2 py-1 bg-[var(--accent-threat)] bg-opacity-10 border border-[var(--accent-threat)] border-opacity-30 text-[var(--accent-threat)] text-[9px] font-mono hover:bg-[var(--accent-threat)] hover:bg-opacity-20 transition-all glass flex items-center gap-1"
+                    >
+                      <Search size={10} />
+                      RUN AUDIT
+                    </button>
+                  )}
+                </div>
+
+                {isFetchingHistory ? (
+                  <div className="flex flex-col gap-3 py-4">
+                    <div className="flex items-center gap-2 text-[9px] font-mono text-[var(--accent-threat)] animate-pulse">
+                      <RefreshCw size={12} className="animate-spin" />
+                      SCANNING FOR ANOMALIES...
+                    </div>
+                    <div className="w-full h-1 bg-[var(--border-main)] overflow-hidden rounded-full">
+                      <motion.div 
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                        className="w-1/2 h-full bg-[var(--accent-threat)]"
+                      />
+                    </div>
+                    <div className="text-[8px] font-mono text-[var(--text-muted)] uppercase">
+                      Checking Investigative Reports, Dark Flight Patterns, and Registration History...
+                    </div>
+                  </div>
+                ) : historyIntel ? (
+                  <div className="space-y-3">
+                    <div className="p-2 bg-[var(--bg-panel)] border-l-2 border-[var(--accent-threat)] glass">
+                      <div className={cn("prose prose-xs max-w-none font-mono text-[10px] leading-relaxed text-[var(--text-main)]", theme === 'dark' && "prose-invert")}>
+                        <ReactMarkdown>{historyIntel.text}</ReactMarkdown>
+                      </div>
+                    </div>
+                    
+                    {historyIntel.grounding && historyIntel.grounding.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {historyIntel.grounding.map((chunk: any, i: number) => (
+                          chunk.web && (
+                            <a 
+                              key={i} 
+                              href={chunk.web.uri} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-[8px] text-[var(--text-muted)] hover:text-[var(--accent-threat)] flex items-center gap-0.5 bg-[var(--bg-panel)] px-1.5 py-0.5 border border-[var(--border-main)] hover:border-[var(--accent-threat)] transition-all"
+                            >
+                              <ExternalLink size={8} /> {chunk.web.title || "Intel Source"}
+                            </a>
+                          )
+                        ))}
+                      </div>
+                    )}
+                    
+                    <button 
+                      onClick={() => setHistoryIntel(null)}
+                      className="text-[8px] font-mono text-[var(--text-muted)] hover:text-[var(--accent-threat)] transition-colors uppercase"
+                    >
+                      [ CLEAR_AUDIT_LOG ]
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-[9px] font-mono text-[var(--text-muted)] border border-dashed border-[var(--border-main)] p-4 text-center">
+                    AWAITING HISTORICAL AUDIT COMMAND
+                  </div>
+                )}
+              </div>
+
+              {/* Path Prediction */}
+              <div className="bg-[var(--bg-card)] border border-[var(--border-main)] p-3 mb-3 glass">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <Radar size={12} className="text-[var(--accent-main)]" />
+                    <span className="text-[10px] font-mono font-bold tracking-widest text-[var(--text-muted)]">TRAJECTORY PREDICTION</span>
+                  </div>
+                  {!predictedPaths[selectedAircraft.id] && !isPredicting[selectedAircraft.id] && (
+                    <button 
+                      onClick={() => handlePathPrediction(selectedAircraft)}
+                      className="text-[8px] font-mono text-[var(--accent-main)] hover:underline"
+                    >
+                      FORECAST PATH
+                    </button>
+                  )}
+                </div>
+                {isPredicting[selectedAircraft.id] ? (
+                  <div className="flex items-center gap-2 text-[9px] font-mono text-[var(--accent-main)] animate-pulse">
+                    <RefreshCw size={10} className="animate-spin" />
+                    CALCULATING PROJECTED TRAJECTORY...
+                  </div>
+                ) : predictedPaths[selectedAircraft.id] ? (
+                  <div className="text-[9px] font-mono text-[var(--text-main)] leading-relaxed">
+                    <div className="flex items-center gap-2 mb-2 text-[var(--accent-success)]">
+                      <Activity size={10} />
+                      <span>30-MINUTE PROJECTION ACQUIRED</span>
+                    </div>
+                    <div className="space-y-1 opacity-80">
+                      {predictedPaths[selectedAircraft.id].map((p, i) => (
+                        <div key={i} className="flex justify-between border-b border-[var(--border-main)] pb-1">
+                          <span>T+{(i+1)*5}m</span>
+                          <span>{p.lat.toFixed(3)}°N, {p.lon.toFixed(3)}°E</span>
+                        </div>
+                      ))}
+                    </div>
+                    <button 
+                      onClick={() => handlePathPrediction(selectedAircraft)}
+                      className="mt-2 text-[8px] font-mono text-[var(--text-muted)] hover:text-[var(--accent-main)] transition-colors"
+                    >
+                      RE-CALCULATE
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-[9px] font-mono text-[var(--text-muted)]">AWAITING PREDICTION COMMAND</div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-2">
+                <a 
+                  href={`https://adsb.lol/?icao=${selectedAircraft.id}&lat=${selectedAircraft.lat}&lon=${selectedAircraft.lon}&zoom=12&iso=${selectedAircraft.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2 bg-[var(--accent-threat)] bg-opacity-10 border border-[var(--accent-threat)] border-opacity-30 text-[var(--accent-threat)] text-[9px] font-mono hover:bg-opacity-20 transition-all flex items-center justify-center gap-2 glass"
+                >
+                  <ExternalLink size={12} /> OPEN LIVE TRACKER (ADSB.LOL)
+                </a>
+                
+                <button 
+                  onClick={() => handleSatelliteGeneration(`${selectedAircraft.lat}, ${selectedAircraft.lon}`)}
+                  className="w-full py-2 bg-[var(--accent-main)] bg-opacity-10 border border-[var(--accent-main)] border-opacity-30 text-[var(--accent-main)] text-[10px] font-mono hover:bg-opacity-20 transition-all flex items-center justify-center gap-2 glass"
+                >
+                  <Camera size={12} /> ACQUIRE SATELLITE VIEW
+                </button>
+              </div>
             </motion.div>
           )}
 
